@@ -315,6 +315,29 @@ html[data-theme="bold"] .box .hl{color:#fff}
 .zoom-lb img{max-width:100%;max-height:100%;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
 .zoom-lb-x{position:absolute;top:18px;right:22px;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);color:#fff;font-size:28px;line-height:1;cursor:pointer}
 
+
+/* press */
+.press-strip{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;padding:22px 0;margin-bottom:32px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.press-logos{display:flex;flex-wrap:wrap;gap:12px 32px}
+.press-logos span{font-family:var(--d-font),sans-serif;font-weight:var(--d-weight);text-transform:var(--d-case);letter-spacing:var(--d-ls);font-size:22px;opacity:.55}
+.press-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px}
+.press-card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:14px;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
+.press-card:hover{transform:translateY(-6px);border-color:var(--accent)}
+.press-card.is-sample{border-style:dashed}
+.press-grid>.press-card:only-child{grid-column:1/-1;max-width:980px;padding:40px}
+.press-grid>.press-card:only-child h3{font-size:clamp(24px,2.4vw,34px)}
+.press-grid>.press-card:only-child p{font-size:17px;max-width:760px}
+.press-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.press-pub{font-weight:700;font-size:15px;letter-spacing:.02em}
+.press-date{font-size:13px;color:var(--muted);white-space:nowrap}
+.press-sample{position:absolute;top:-11px;right:20px;background:var(--fg);color:var(--bg);font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border-radius:999px}
+.press-card h3{margin:0;font-size:22px;line-height:1.3;font-weight:600}
+.press-card p{margin:0;color:var(--muted);line-height:1.65;font-size:15px}
+.press-read{margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-weight:600;font-size:14px;text-decoration:none}
+.press-read.is-off{background:transparent;border:1px dashed var(--line);color:var(--muted)}
+.press-page{padding-top:150px}
+.sv-back.press-back{color:var(--fg)}
+
 /* why us stack */
 .stack{display:flex;flex-direction:column;gap:24px}
 .card{position:sticky;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(28px,4vw,56px);display:flex;flex-wrap:wrap;gap:24px 56px;min-height:340px;transform-origin:center top;will-change:transform}
@@ -469,7 +492,7 @@ html[data-theme="bold"] .icon-tile svg{color:var(--accent)}
   <div class="wrap">
     <a href="#home" class="logo">ACNS AI SOLUTIONS<i>.</i></a>
     <nav class="main" aria-label="Main">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#products">Products</a><a href="#why-us">Why Us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+      <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#products">Products</a><a href="#in-the-news">Press</a><a href="#why-us">Why Us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     </nav>
     <div class="hdr-right">
     <button type="button" class="theme-tg" aria-label="Switch light / dark theme"><svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
@@ -478,7 +501,7 @@ html[data-theme="bold"] .icon-tile svg{color:var(--accent)}
     </div>
   </div>
   <nav class="mnav" id="mnav" aria-label="Mobile">
-    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#products">Products</a><a href="#why-us">Why Us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#portfolio">Portfolio</a><a href="#products">Products</a><a href="#in-the-news">Press</a><a href="#why-us">Why Us</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
     <a href="#contact" class="btn solid" style="margin-top:16px;border-bottom:0">Get Started</a>
   </nav>
 </header>
@@ -590,6 +613,16 @@ html[data-theme="bold"] .icon-tile svg{color:var(--accent)}
     </div>
   </section>
 
+  <!-- PRESS (homepage teaser) -->
+  <section class="pad" id="in-the-news" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="disp" data-split>In the <span class="hl">News</span></h2><p class="lead" data-reveal>What the press is saying about ACNS AI SOLUTIONS LLP and the products we build.</p></div>
+      <div class="press-strip" data-reveal><span class="eyebrow">As featured in</span><div class="press-logos" id="pressLogos"></div></div>
+      <div class="press-grid" id="pressHome"></div>
+      <div style="margin-top:36px"><span class="mag"><a href="#press" class="btn"><span class="t">View all press coverage <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></span></div>
+    </div>
+  </section>
+
   <!-- WHY US -->
   <section class="pad" id="why-us" style="padding-top:0">
     <div class="wrap">
@@ -697,7 +730,7 @@ html[data-theme="bold"] .icon-tile svg{color:var(--accent)}
         </div>
       </div>
       <div class="col"><h4>Services</h4><ul><li><a href="#web-apps">Web Applications</a></li><li><a href="#mobile-apps">Mobile Applications</a></li><li><a href="#chatbot-development">AI Autonomous Agents</a></li><li><a href="#ar-vr-development">AR/VR Development</a></li><li><a href="#game-development">Game Development</a></li></ul></div>
-      <div class="col"><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#portfolio">Our Work</a></li><li><a href="#why-us">Why Us</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div class="col"><h4>Company</h4><ul><li><a href="#about">About Us</a></li><li><a href="#portfolio">Our Work</a></li><li><a href="#why-us">Why Us</a></li><li><a href="#press">Press Coverage</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul></div>
     </div>
     <div class="fbot"><span>© 2025 ACNS AI SOLUTIONS LLP. All rights reserved.</span><span><a href="#home">Privacy Policy</a> &nbsp;·&nbsp; <a href="#home">Terms of Service</a></span></div>
   </div>
@@ -1017,6 +1050,22 @@ function startRotator(){
   if ('IntersectionObserver' in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; if (visible) start(); }, { threshold: 0 }).observe(hero);
   document.addEventListener('visibilitychange', function(){ visible = !document.hidden; if (visible) start(); });
 })();
+
+/* ---- press coverage: replace these with real articles ---- */
+var PRESS = [
+  { pub: 'IANS', date: '', title: 'Build Once, Deploy Anywhere: How ACNS AI Solutions Is Fusing Advanced AI with Industry 4.0', summary: 'A feature on IANS about how ACNS AI SOLUTIONS LLP brings advanced AI to Industry 4.0 — building intelligent systems once and deploying them across industries, sites and devices.', url: 'https://www.ians.in/vmpl/build-once-deploy-anywhere-how-acns-ai-solutions-is-fusing-advanced-ai-with-industry-40' }
+];
+function pressCard(a){
+  var btn = a.url
+    ? '<a class="press-read" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">Read article <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>'
+    : '<span class="press-read is-off">Link coming soon</span>';
+  return '<article class="press-card' + (a.sample ? ' is-sample' : '') + '" data-reveal>' +
+    '<div class="press-top"><span class="press-pub">' + esc(a.pub) + '</span>' + (a.date ? '<span class="press-date">' + esc(a.date) + '</span>' : '') + '</div>' +
+    (a.sample ? '<span class="press-sample">Sample</span>' : '') +
+    '<h3>' + esc(a.title) + '</h3><p>' + esc(a.summary) + '</p>' + btn + '</article>';
+}
+document.getElementById('pressHome').innerHTML = PRESS.slice(0, 3).map(pressCard).join('');
+document.getElementById('pressLogos').innerHTML = PRESS.map(function(a){ return '<span>' + esc(a.pub) + '</span>'; }).join('');
 document.getElementById('faqs').innerHTML = FAQS.map(function(f, i){
   return '<div class="faq"><button type="button" aria-expanded="false" aria-controls="fa' + i + '"><span>' + esc(f[0]) + '</span><span class="pm" aria-hidden="true">+</span></button><div class="ans" id="fa' + i + '"><div><p>' + esc(f[1]) + '</p></div></div></div>';
 }).join('');
@@ -1201,17 +1250,26 @@ document.getElementById('faqs').innerHTML = FAQS.map(function(f, i){
     initHeat(svcView);
     setTimeout(function(){ var hero = svcView.querySelector('.pr-hero'); if (hero) hero.classList.add('anim-in'); }, 500);
   }
+  function renderPress(){
+    var h = '<section class="pad press-page"><div class="wrap">';
+    h += '<a href="#in-the-news" class="sv-back press-back">← Back to Home</a>';
+    h += '<div class="sec-head" style="margin-top:20px"><h1 class="disp" data-ssplit style="font-size:clamp(56px,8vw,132px)">ACNS in the <span class="hl">News</span></h1><p class="lead" data-sr>Press coverage and media mentions of ACNS AI SOLUTIONS LLP, our founders and our products.</p></div>';
+    h += '<div class="press-grid press-grid-all">' + PRESS.map(pressCard).join('').replace(/data-reveal/g, 'data-sr') + '</div>';
+    h += '<div class="box"><div style="flex:999 1 520px"><h3 class="disp">Media <span class="hl">enquiries</span></h3><p>Writing about AI, IoT or Salesforce in India? Reach out for interviews, product demos and founder quotes.</p><p class="pr-url">connect@acnsaisolutions.com · +91 9289225663</p></div>' + magBtn('mailto:connect@acnsaisolutions.com', 'Contact Press Team', true, false) + '</div>';
+    h += '</div></section>';
+    svcView.innerHTML = h;
+  }
   function route(){
-    var id = decodeURIComponent(location.hash.slice(1)); var s = findSvc(id), pr = s ? null : findProd(id);
+    var id = decodeURIComponent(location.hash.slice(1)); var s = findSvc(id), pr = s ? null : findProd(id), isPress = (id === 'press');
     clearHeat();
     var hv = document.querySelector('.hov');
     if (hv) { if (hasG) { gsap.killTweensOf(hv, 'scale,opacity,rotate'); gsap.set(hv, { scale: 0, opacity: 0, rotate: 0 }); } else { hv.style.opacity = 0; } }
     if (svcCtx) { svcCtx.revert(); svcCtx = null; }
-    if (s || pr) {
+    if (s || pr || isPress) {
       if (!homeView.hidden) lastHomeY = window.scrollY;
-      if (s) renderService(s); else renderProduct(pr);
+      if (s) renderService(s); else if (pr) renderProduct(pr); else renderPress();
       homeView.hidden = true; svcView.hidden = false;
-      document.title = (s ? s.title : pr.name) + ' | ACNS AI SOLUTIONS LLP';
+      document.title = (s ? s.title : pr ? pr.name : 'Press Coverage') + ' | ACNS AI SOLUTIONS LLP';
       toTop();
       if (anim) { animateService(); bindCursor(svcView); bindMag(svcView); }
       if (hasG) requestAnimationFrame(function(){ ScrollTrigger.refresh(); });
@@ -1228,7 +1286,7 @@ document.getElementById('faqs').innerHTML = FAQS.map(function(f, i){
   document.addEventListener('click', function(e){
     var a = e.target.closest ? e.target.closest('a[href^="#"]') : null; if (!a) return;
     var id = a.getAttribute('href').slice(1);
-    if (findSvc(id) || findProd(id)) return; /* let the hash change open the service / product page */
+    if (findSvc(id) || findProd(id) || id === 'press') return; /* let the hash change open the service / product page */
     var el = id ? document.getElementById(id) : null; if (!el) return;
     e.preventDefault();
     if (homeView.hidden && homeView.contains(el)) { location.hash = id; return; }
@@ -1394,12 +1452,12 @@ document.getElementById('faqs').innerHTML = FAQS.map(function(f, i){
   /* ---------- service page animations ---------- */
   function animateService(){
     svcCtx = gsap.context(function(){
-      var hero = svcView.querySelector('.sv-hero'), bg = hero.querySelector('.bg'), proc = svcView.querySelector('.proc');
-      var hw = splitInto(svcView.querySelector('[data-svh]'), 'mask');
-      gsap.from(hw, { yPercent: 115, duration: 1.1, stagger: 0.08, ease: 'power4.out', delay: 0.1 });
+      var hero = svcView.querySelector('.sv-hero'), bg = hero ? hero.querySelector('.bg') : null, proc = svcView.querySelector('.proc');
+      var svh = svcView.querySelector('[data-svh]'); var hw = svh ? splitInto(svh, 'mask') : [];
+      if (hw.length) gsap.from(hw, { yPercent: 115, duration: 1.1, stagger: 0.08, ease: 'power4.out', delay: 0.1 });
       gsap.from(svcView.querySelectorAll('.sv-back, [data-sv]'), { y: 30, opacity: 0, duration: 0.8, stagger: 0.08, ease: 'power3.out', delay: 0.3 });
-      if (bg && !hero.classList.contains('pr-hero')) gsap.fromTo(bg, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: 'power3.out' });
-      if (bg) gsap.to(bg, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+      if (bg && hero && !hero.classList.contains('pr-hero')) gsap.fromTo(bg, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: 'power3.out' });
+      if (bg && hero) gsap.to(bg, { yPercent: 14, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
       svcView.querySelectorAll('[data-ssplit]').forEach(function(h){
         var w = splitInto(h, 'mask');
         gsap.from(w, { yPercent: 115, duration: 1, stagger: 0.06, ease: 'power4.out', scrollTrigger: { trigger: h, start: 'top 86%' } });
